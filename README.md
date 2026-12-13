@@ -23,3 +23,15 @@ Open `drive.html` in a browser. Expect 121 samples, a peak of 90 km/h, 4400 rpm 
 | 7 | Sıra / sequence |
 
 `321` is the hexadecimal identifier in this CSV. Time is in milliseconds.
+
+## Sayaç kontrolü / Sequence check
+
+Örnek sürüşte sayaç kesintisi sıfırdır. CSV kopyasından 500 ms satırını çıkarıp grafiği yeniden oluştur. İlk kesinti 600 ms olarak gösterilir.
+
+The dashboard counts transitions where the next counter differs from the expected byte, including repeats. A wrap from 255 to 0 is valid. One discontinuity can cover multiple missing frames.
+
+## Testler / Tests
+
+```sh
+python3 -m unittest -v
+```

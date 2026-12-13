@@ -15,6 +15,11 @@ def decode(lines):
         yield stamp, speed / 10, rpm, temp, counter
 
 
+def discontinuities(rows):
+    return [current[0] for previous, current in zip(rows, rows[1:])
+            if current[4] != (previous[4] + 1) % 256]
+
+
 def render(rows):
     if len(rows) < 2:
         raise ValueError("At least two frames required")
@@ -22,6 +27,9 @@ def render(rows):
     print('<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">')
     print('<title>CAN Lab</title><body style="margin:5%;background:#0d141d;color:#fff;font:16px system-ui">')
     print(f'<h1>CAN Lab · 0x321</h1><p>{len(rows)} kare / frames · {duration/1000:g} s</p>')
+    gaps = discontinuities(rows)
+    first = f" · İlk / First {gaps[0]} ms" if gaps else ""
+    print(f"<p>Sayaç kesintileri / Counter discontinuities · {len(gaps)}{first}</p>")
     print('<svg viewBox="0 0 780 550" width="100%" role="img" aria-label="Hız, devir ve sıcaklık">')
     charts = [("Hız / Speed", "km/h", "#67e1bc"), ("Devir / RPM", "rpm", "#ffba69"),
               ("Sıcaklık / Temperature", "°C", "#76b3ff")]
