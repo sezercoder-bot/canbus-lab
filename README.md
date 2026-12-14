@@ -64,3 +64,16 @@ The dashboard counts transitions where the next counter differs from the expecte
 ```sh
 python3 -m unittest -v
 ```
+
+## Sürüş senaryoları / Replay fixtures
+
+~~~sh
+make simulate
+./simulate gaps > interrupted.csv
+./replay interrupted.csv
+python3 -m unittest test_drives
+~~~
+
+`city` dört dur-kalk döngüsü, `cruise` sabit hıza yakın bir sürüş, `gaps` iki kayıt kesintisi üretir. **Kesintiye git** ile 13 ve 44. saniyeleri incele. Varsayılan 12 saniyelik örnek korunur.
+
+Each new scenario spans 60 seconds. In the interrupted drive, 40 samples are omitted. The counter wraps twice and neither wrap should produce a false gap. Use a separate output path for each drive.
