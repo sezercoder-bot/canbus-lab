@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CANBus Lab
+Comment=Replay simulated drives and export signals
+Exec=canbus-lab
+Icon=canbus-lab
+Terminal=false
+Categories=Utility;

@@ -2,17 +2,31 @@
 
 [MIT License](LICENSE) · Türkçe / English
 
-C++17 simülatörü 12 saniyelik kurgu bir sürüş üretir. Python 3.10+ bu akışı çözer ve tarayıcıda açılan üç grafik çizer. Donanım gerekmez.
+## Masaüstü / Qt 6 desktop
 
-## Qt 6 ile oynat / Desktop replay
+Açılışta 12 saniyelik kurgu sürüşü **Oynat** düğmesiyle başlat. Grafiği sürükleyerek kare seç veya oynatma hızını 0,5–4× arasında değiştir. **Kesintiye git** bir sonraki sayaç kopmasında durur. **Sinyalleri kaydet** çözülmüş değerleri CSV olarak, **PNG** o anki pencereyi görüntü olarak kaydeder.
 
-Debian üzerinde g++, make, pkg-config ve qt6-base-dev gerekir. Oynatma hızını 0,5–4× arasında değiştir. Sürgü ile kare seç. Sayaç kesintisi varsa **Next gap** düğmesi o karede durur.
+The Turkish player uses the recorded timestamps for speed, RPM and temperature. Red markers and breaks in the lines indicate counter gaps. Open a simulated CSV (8 MiB and 50,000 frames maximum) using the fictional layout below. The exported signal table includes a gap flag and uses a different schema. The app has no vehicle connection.
 
-Build with Qt 6 Widgets. The player uses the recorded timestamps and displays speed, RPM and temperature at the cursor. Drag to pause or jump between counter gaps. The red markers indicate discontinuities. The test uses a temporary synthetic drive.
+### Debian 13 · Derleme ve kurulum / Build and install
 
 ~~~sh
+sudo apt install build-essential pkg-config qt6-base-dev python3
 make
 make test
+./replay
+~~~
+
+Menü kısayoluyla kurmak istersen aşağıdaki komutları depo kökünde çalıştır. / Optional native package with an application menu entry, built from the repository root.
+
+~~~sh
+make deb
+sudo apt install ./dist/canbus-lab_0.1.0_$(dpkg --print-architecture).deb
+~~~
+
+### CSV ile dene / Load a generated drive
+
+~~~sh
 ./simulate > drive.csv
 ./replay drive.csv
 ~~~
