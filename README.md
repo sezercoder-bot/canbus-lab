@@ -4,6 +4,21 @@
 
 C++17 simülatörü 12 saniyelik kurgu bir sürüş üretir. Python 3.10+ bu akışı çözer ve tarayıcıda açılan üç grafik çizer. Donanım gerekmez.
 
+## Qt 6 ile oynat / Desktop replay
+
+Debian üzerinde g++, make, pkg-config ve qt6-base-dev gerekir. Oynatma hızını 0,5–4× arasında değiştir. Sürgü ile kare seç. Sayaç kesintisi varsa **Next gap** düğmesi o karede durur.
+
+Build with Qt 6 Widgets. The player uses the recorded timestamps and displays speed, RPM and temperature at the cursor. Drag to pause or jump between counter gaps. The red markers indicate discontinuities. The test uses a temporary synthetic drive.
+
+~~~sh
+make
+make test
+./simulate > drive.csv
+./replay drive.csv
+~~~
+
+## HTML seçeneği / HTML alternative
+
 The C++17 simulator produces a synthetic drive. The Python decoder writes three standalone charts. All data stays in files or pipes. The frame layout is fictional.
 
 ```sh
