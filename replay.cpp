@@ -408,12 +408,20 @@ int main(int argc, char **argv) {
           !view.check(args.value(args.indexOf("--test") + 1)) ||
           !sparse.checkGap())
         return 1;
-      QString bad = "ms,id,data\n10,321,00\n";
-      QTextStream invalid(&bad);
-      try {
-        decode(invalid);
-        return 1;
-      } catch (const std::runtime_error &) {
+      for (QString bad : {
+               QString("ms,id,data\n10,321,00\n"),
+               QString("wrong,header\n0,321,0000000000000000\n100,321,0000000000000001\n"),
+               QString("ms,id,data\n0,321,0000000000000000\n"),
+               QString("ms,id,data\n100,321,0000000000000000\n100,321,0000000000000001\n"),
+               QString("ms,id,data\n0,322,0000000000000000\n100,322,0000000000000001\n"),
+               QString("ms,id,data\n0,321,001122334455667788\n100,321,001122334455667788\n"),
+           }) {
+        QTextStream invalid(&bad);
+        try {
+          decode(invalid);
+          return 1;
+        } catch (const std::runtime_error &) {
+        }
       }
       std::cout << "Replay, sample metrics, rollover and gaps passed\n";
       return 0;
